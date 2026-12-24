@@ -1,8 +1,7 @@
-//TODO: Include your multi-line comment header
 /*
     David Weber:
-    12-22-26
-    Assignment: mod 2
+   Function and Scope - loops
+    Assignment: mod 3
     Quarter: Winter
     Instructor: Song Yi
 */
@@ -18,7 +17,7 @@ const display = (label, value) =>
 
 // ADD YOUR CODE BELOW
 
-// PART 0: ARRAYS
+// COURSE MODULES
 
 const courseModules = [
   "Module 1",
@@ -33,12 +32,11 @@ const courseModules = [
   "Module 10"
 ];
 
-let completedModules = ["Module 1", "Module 2"];
-
-// Get the number of completed modules from the user.
-completedModules = Number(
-  prompt("Enter the number of completed modules (1-10): ")
-);
+const completedModules = [
+  "Module 1",
+  "Module 2",
+  "Module 3"
+];
 
 // Student information
 const name = "David Weber";
@@ -48,9 +46,39 @@ const isEnrolled = true;
 // Welcome message
 const welcomeMessage = `Welcome to the JavaScript course, ${name}!`;
 
-// Calculate total study hours.
+
+// PART 1: PERCENT COMPLETE
+
+// Function declaration
+function calculatePercentComplete(completed, total) {
+  return (completed / total) * 100;
+}
+
+const percentComplete = calculatePercentComplete(
+  completedModules.length,
+  courseModules.length
+);
+
+const percentRemaining = 100 - percentComplete;
+
+// Validate the number of completed modules.
+const validEntry =
+  completedModules.length >= 1 &&
+  completedModules.length <= totalModules;
+
+
+// PART 2: STUDY HOURS
+
+// Function declaration with a default parameter
+function calculateStudyHours(modules, hoursPerModule = 6) {
+  return modules * hoursPerModule;
+}
+
 const hoursPerWeek = 6;
-const totalStudyHours = totalModules * hoursPerWeek;
+
+const totalStudyHours = calculateStudyHours(
+  courseModules.length
+);
 
 // Calculate daily study hours and minutes.
 const dailyStudyHours = hoursPerWeek / 7;
@@ -60,58 +88,72 @@ const dailyStudyMinutes = dailyStudyHours * 60;
 const adjustedDailyHours = hoursPerWeek / 6;
 const adjustedDailyMinutes = adjustedDailyHours * 60;
 
-// Calculate course completion percentages.
-const percentComplete = (completedModules / totalModules) * 100;
-const percentRemaining = 100 - percentComplete;
 
-// Validate the user's input.
-const validEntry =
-  Number.isInteger(completedModules) &&
-  completedModules >= 1 &&
-  completedModules <= totalModules;
+// PART 3: DISPLAY COURSE PROGRESS AND COURSE GRADE
 
-// PART 1: WHAT'S MY CURRENT PROGRESS?
+// Function expression
+const getCourseProgress = function (percentRemaining) {
+  if (!validEntry) {
+    return "Invalid entry.";
+  } else if (percentRemaining === 0) {
+    return "Finished!";
+  } else if (percentRemaining >= 1 && percentRemaining < 25) {
+    return "Almost Finished!";
+  } else if (percentRemaining >= 25 && percentRemaining < 75) {
+    return "Making Progress";
+  } else if (percentRemaining >= 75 && percentRemaining <= 100) {
+    return "Just Getting Started";
+  } else {
+    return "Invalid entry.";
+  }
+};
 
-let courseProgress;
+// Arrow function
+const getCourseGrade = (percentComplete) => {
+  if (!validEntry) {
+    return "Invalid entry.";
+  } else if (percentComplete >= 90 && percentComplete <= 100) {
+    return "A";
+  } else if (percentComplete >= 80 && percentComplete < 90) {
+    return "B";
+  } else if (percentComplete >= 70 && percentComplete < 80) {
+    return "C";
+  } else if (percentComplete >= 60 && percentComplete < 70) {
+    return "D";
+  } else if (percentComplete >= 0 && percentComplete < 60) {
+    return "F";
+  } else {
+    return "Invalid entry.";
+  }
+};
 
-if (!validEntry) {
-  courseProgress = "Invalid entry.";
-} else if (percentRemaining === 0) {
-  courseProgress = "Finished!";
-} else if (percentRemaining >= 1 && percentRemaining < 25) {
-  courseProgress = "Almost Finished!";
-} else if (percentRemaining >= 25 && percentRemaining < 75) {
-  courseProgress = "Making Progress";
-} else if (percentRemaining >= 75 && percentRemaining <= 100) {
-  courseProgress = "Just Getting Started";
-} else {
-  courseProgress = "Invalid entry.";
-}
 
-// PART 2: WHAT'S MY GRADE?
+// PART 4: DISPLAY ALL THE COURSE MODULES
 
-let courseGrade;
+// Arrow function with a for loop
+const displayModules = (modules) => {
+  for (let i = 0; i < modules.length; i++) {
+    display(`Module ${i + 1}`, modules[i]);
+  }
+};
 
-if (!validEntry) {
-  courseGrade = "Invalid entry.";
-} else if (percentComplete >= 90 && percentComplete <= 100) {
-  courseGrade = "A";
-} else if (percentComplete >= 80 && percentComplete < 90) {
-  courseGrade = "B";
-} else if (percentComplete >= 70 && percentComplete < 80) {
-  courseGrade = "C";
-} else if (percentComplete >= 60 && percentComplete < 70) {
-  courseGrade = "D";
-} else if (percentComplete >= 0 && percentComplete < 60) {
-  courseGrade = "F";
-} else {
-  courseGrade = "Invalid entry.";
-}
 
-// PART 3: WHAT DOES MY STUDY WEEK LOOK LIKE?
+// PART 5: DISPLAY COMPLETED MODULES
+
+// Arrow function using the rest operator
+const displayCompletedModules = (...modules) => {
+  return modules.join(", ");
+};
+
+// Call the function using the spread operator.
+const completedModulesList = displayCompletedModules(
+  ...completedModules
+);
+
+
+// PART 6: REFACTOR SWITCH STATEMENT
 
 let studyDay;
-let studyPlan;
 
 // Determine whether a study plan is needed.
 if (percentRemaining === 0 && validEntry) {
@@ -128,44 +170,51 @@ if (percentRemaining === 0 && validEntry) {
   }
 }
 
-// Determine the study plan for the selected day.
-switch (studyDay) {
-  case "Monday":
-    studyPlan = `Study for ${dailyStudyMinutes.toFixed(2)} minutes today.`;
-    break;
+// Arrow function containing the switch statement
+const getStudyPlan = (studyDay) => {
+  let studyPlan;
 
-  case "Tuesday":
-    studyPlan = `Complete your lab for ${dailyStudyMinutes.toFixed(2)} minutes today.`;
-    break;
+  switch (studyDay) {
+    case "Monday":
+      studyPlan = `Study for ${dailyStudyMinutes.toFixed(2)} minutes today.`;
+      break;
 
-  case "Wednesday":
-    studyPlan = `Work on your applied programming activity for ${dailyStudyMinutes.toFixed(2)} minutes today.`;
-    break;
+    case "Tuesday":
+      studyPlan = `Complete your lab for ${dailyStudyMinutes.toFixed(2)} minutes today.`;
+      break;
 
-  case "Thursday":
-    studyPlan = `Review course materials for ${dailyStudyMinutes.toFixed(2)} minutes today.`;
-    break;
+    case "Wednesday":
+      studyPlan = `Work on your applied programming activity for ${dailyStudyMinutes.toFixed(2)} minutes today.`;
+      break;
 
-  case "Friday":
-    studyPlan = `Practice JavaScript coding for ${dailyStudyMinutes.toFixed(2)} minutes today.`;
-    break;
+    case "Thursday":
+      studyPlan = `Review course materials for ${dailyStudyMinutes.toFixed(2)} minutes today.`;
+      break;
 
-  case "Saturday":
-    studyPlan = `Review assignments for ${dailyStudyMinutes.toFixed(2)} minutes today.`;
-    break;
+    case "Friday":
+      studyPlan = `Practice JavaScript coding for ${dailyStudyMinutes.toFixed(2)} minutes today.`;
+      break;
 
-  case "Sunday":
-    studyPlan = "Rest day! Enjoy your day off.";
-    break;
+    case "Saturday":
+      studyPlan = `Review assignments for ${dailyStudyMinutes.toFixed(2)} minutes today.`;
+      break;
 
-  case "Complete":
-    studyPlan = "Course Completed!";
-    break;
+    case "Sunday":
+      studyPlan = "Rest day! Enjoy your day off.";
+      break;
 
-  default:
-    studyPlan = "Invalid day entered.";
-    break;
-}
+    case "Complete":
+      studyPlan = "Course Completed!";
+      break;
+
+    default:
+      studyPlan = "Invalid day entered.";
+      break;
+  }
+
+  return studyPlan;
+};
+
 
 // DISPLAY RESULTS
 
@@ -173,6 +222,13 @@ display("Welcome Message", welcomeMessage);
 display("My Name", name);
 display("Enrolled", isEnrolled);
 display("Total Modules", totalModules);
+
+// Display all course modules.
+displayModules(courseModules);
+
+// Display completed modules.
+display("Completed Modules", completedModulesList);
+
 display("Total Study Hours", totalStudyHours);
 
 display("Daily Study Hours (7 days)", dailyStudyHours.toFixed(2));
@@ -190,12 +246,12 @@ if (validEntry) {
   display("Percent Remaining", "Invalid entry.");
 }
 
-// Display current progress.
-display("Current Progress", courseProgress);
+// Display current progress using the function expression.
+display("Current Progress", getCourseProgress(percentRemaining));
 
-// Display course grade.
-display("Course Grade", courseGrade);
+// Display course grade using the arrow function.
+display("Course Grade", getCourseGrade(percentComplete));
 
-// Display the study plan.
+// Display the study plan using the arrow function.
 display("Study Day", studyDay);
-display("Study Plan", studyPlan);
+display("Study Plan", getStudyPlan(studyDay));
